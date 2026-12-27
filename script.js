@@ -151,17 +151,31 @@
 
   // ---------- ডাউনলোড ----------
   downloadBtn.addEventListener("click", () => {
-    canvas.toBlob((blob) => {
-      if (!blob) return showError("ডাউনলোড করা যায়নি।");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "dhormoghot-photoframe.png";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }, "image/png");
+    try {
+      canvas.toBlob((blob) => {
+        if (!blob) return showError("ডাউনলোড করা যায়নি।");
+        const url = URL.createObjectURL(blob);
+        const isInApp = /FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent);
+
+        if (isInApp) {
+          showError("ডাউনলোড না হলে উপরের ⋮ মেনু থেকে 'Open in Chrome' দিয়ে খুলুন।");
+          window.open(url, "_blank");
+          return;
+        }
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "dhormoghot-photoframe.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }, "image/png");
+    } catch (err) {
+      showError("লোকাল ফাইল থেকে ডাউনলোড ব্লক হয়েছে। লাইভ লিংক থেকে ওপেন করুন।");
+    }
   });
 
   draw();
 })();
+
