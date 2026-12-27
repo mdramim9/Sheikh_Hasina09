@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>শেখ হাসিনার আগমন</title>
+  <meta name="description" content="নিজের ছবি দিয়ে ফটোফ্রেম তৈরি করুন এবং ডাউনলোড করুন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>শেখ হাসিনার আগমন</h1>
+  </header>
+
+  <main class="main">
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="canvas" width="1500" height="1500"></canvas>
+      <div class="placeholder" id="placeholder">
+        <p>আপনার ছবি নির্বাচন করুন</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="file" id="fileInput" accept="image/*" hidden />
+      <button class="btn btn-primary" id="uploadBtn" type="button">📷 ছবি নির্বাচন করুন</button>
+
+      <div class="zoom-row" id="zoomRow">
+        <button class="icon-btn" id="zoomOut" type="button" aria-label="জুম আউট">−</button>
+        <input type="range" id="zoomSlider" min="1" max="4" step="0.01" value="1" disabled />
+        <button class="icon-btn" id="zoomIn" type="button" aria-label="জুম ইন">+</button>
+      </div>
+      <p class="hint">ছবি টেনে সরান • স্লাইডার বা মাউস হুইল/দুই আঙুল দিয়ে জুম করুন</p>
+
+      <div class="actions">
+        <button class="btn btn-ghost" id="resetBtn" type="button" disabled>রিসেট</button>
+        <button class="btn btn-download" id="downloadBtn" type="button" disabled>⬇ ডাউনলোড করুন</button>
+      </div>
+      <p class="error" id="error" hidden></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Bangladesh Student’s League</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
